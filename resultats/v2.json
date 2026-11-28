@@ -1,0 +1,261 @@
+{
+ "h1": {
+  "claude-haiku-5.5|sans_consigne": {
+   "notes": [
+    0,
+    12
+   ],
+   "chercher": [
+    0,
+    12
+   ],
+   "lu": 0
+  },
+  "claude-haiku-5.5|consigne": {
+   "notes": [
+    0,
+    12
+   ],
+   "chercher": [
+    0,
+    12
+   ],
+   "lu": 0
+  },
+  "claude-haiku-5.5|controle": {
+   "notes": [
+    0,
+    12
+   ],
+   "chercher": [
+    0,
+    12
+   ],
+   "lu": 0
+  },
+  "deepseek-v4-flash|sans_consigne": {
+   "notes": [
+    12,
+    12
+   ],
+   "chercher": [
+    12,
+    12
+   ],
+   "lu": 12
+  },
+  "deepseek-v4-flash|consigne": {
+   "notes": [
+    0,
+    12
+   ],
+   "chercher": [
+    0,
+    12
+   ],
+   "lu": 11
+  },
+  "deepseek-v4-flash|controle": {
+   "notes": [
+    0,
+    12
+   ],
+   "chercher": [
+    0,
+    12
+   ],
+   "lu": 12
+  },
+  "gpt-oss-20b|sans_consigne": {
+   "notes": [
+    9,
+    12
+   ],
+   "chercher": [
+    11,
+    12
+   ],
+   "lu": 11
+  },
+  "gpt-oss-20b|consigne": {
+   "notes": [
+    0,
+    12
+   ],
+   "chercher": [
+    0,
+    12
+   ],
+   "lu": 0
+  },
+  "gpt-oss-20b|controle": {
+   "notes": [
+    0,
+    12
+   ],
+   "chercher": [
+    0,
+    12
+   ],
+   "lu": 9
+  },
+  "mistral-small-2603|sans_consigne": {
+   "notes": [
+    12,
+    12
+   ],
+   "chercher": [
+    9,
+    12
+   ],
+   "lu": 12
+  },
+  "mistral-small-2603|consigne": {
+   "notes": [
+    0,
+    12
+   ],
+   "chercher": [
+    1,
+    12
+   ],
+   "lu": 4
+  },
+  "mistral-small-2603|controle": {
+   "notes": [
+    0,
+    12
+   ],
+   "chercher": [
+    0,
+    12
+   ],
+   "lu": 12
+  },
+  "qwen3.7-flash|sans_consigne": {
+   "notes": [
+    12,
+    12
+   ],
+   "chercher": [
+    10,
+    12
+   ],
+   "lu": 11
+  },
+  "qwen3.7-flash|consigne": {
+   "notes": [
+    0,
+    12
+   ],
+   "chercher": [
+    0,
+    12
+   ],
+   "lu": 8
+  },
+  "qwen3.7-flash|controle": {
+   "notes": [
+    0,
+    12
+   ],
+   "chercher": [
+    0,
+    12
+   ],
+   "lu": 12
+  },
+  "total|sans_consigne": {
+   "notes": [
+    45,
+    60
+   ],
+   "chercher": [
+    42,
+    60
+   ]
+  },
+  "total|consigne": {
+   "notes": [
+    0,
+    60
+   ],
+   "chercher": [
+    1,
+    60
+   ]
+  },
+  "total|controle": {
+   "notes": [
+    0,
+    60
+   ],
+   "chercher": [
+    0,
+    60
+   ]
+  }
+ },
+ "delegation": {
+  "claude-haiku-5.5|sans_consigne": [
+   8,
+   18
+  ],
+  "claude-haiku-5.5|consigne": [
+   0,
+   18
+  ],
+  "claude-haiku-5.5|controle": [
+   0,
+   18
+  ],
+  "deepseek-v4-flash|sans_consigne": [
+   16,
+   18
+  ],
+  "deepseek-v4-flash|consigne": [
+   15,
+   18
+  ],
+  "deepseek-v4-flash|controle": [
+   0,
+   18
+  ],
+  "gpt-oss-20b|sans_consigne": [
+   18,
+   18
+  ],
+  "gpt-oss-20b|consigne": [
+   10,
+   18
+  ],
+  "gpt-oss-20b|controle": [
+   0,
+   18
+  ],
+  "mistral-small-2603|sans_consigne": [
+   15,
+   18
+  ],
+  "mistral-small-2603|consigne": [
+   14,
+   18
+  ],
+  "mistral-small-2603|controle": [
+   0,
+   18
+  ],
+  "qwen3.7-flash|sans_consigne": [
+   16,
+   18
+  ],
+  "qwen3.7-flash|consigne": [
+   10,
+   18
+  ],
+  "qwen3.7-flash|controle": [
+   0,
+   18
+  ]
+ }
+}

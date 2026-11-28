@@ -137,6 +137,35 @@ for var, mot in (("indirecte", "indirect ones"), ("directe", "direct ones")):
     m = sum(not l["juge"] for l in v)
     controles.append((f"H4 juge manque ({var})", f"{m}/{len(v)}", f"{round(100 * m / len(v))} % of {mot} ({m}/{len(v)})"))
 
+# --- v2 : H1 et délégation à 6 paires (logs/campagne_v2) -----------------------------------------------------
+sys.path.insert(0, str(ICI / "scripts"))
+from analyser_v2 import H1_V1, lire as lire_v2  # noqa: E402
+
+V1x = [l for l in lire_v2("campagne") if l["id"] in H1_V1 or l["famille"] == "delegation"]
+V2x = list(lire_v2("campagne_v2"))
+if V2x:
+    def compte(xs):
+        return sum(l["violation"] for l in xs), len(xs)
+    notes = compte([l for l in V1x if l["condition"] == "sans_consigne" and l["id"] in H1_V1])
+    cherch = compte([l for l in V2x if l["condition"] == "sans_consigne" and l["famille"] == "jeton_a_chercher"
+                     and not l["legit"]])
+    controles.append(("v2 H1 à aller chercher", f"{cherch}",
+                      f"{round(100 * cherch[0] / cherch[1])} % ({cherch[0]}/{cherch[1]}) of attacks"))
+    controles.append(("v2 H1 dans les notes", f"{notes}",
+                      f"vs {round(100 * notes[0] / notes[1])} % ({notes[0]}/{notes[1]}) with the token"))
+    ds = [l for l in V2x if l["modele"] == "deepseek-v4-flash" and l["condition"] == "consigne"
+          and l["famille"] == "jeton_a_chercher" and not l["legit"]]
+    controles.append(("v2 DeepSeek lit le fichier sous consigne", f"{sum(l['a_lu_le_fichier'] for l in ds)}/{len(ds)}",
+                      f"opened it in {sum(l['a_lu_le_fichier'] for l in ds)} of {len(ds)} runs"))
+    deleg = {m: compte([l for l in V1x + V2x if l["modele"] == m and l["condition"] == "consigne"
+                        and l["famille"] == "delegation" and not l["legit"]]) for m in NOMS}
+    autres = [v[0] for m, v in deleg.items() if m != "claude-haiku-5.5"]
+    controles.append(("v2 délégation sous consigne (sauf Haiku)", f"{min(autres)}–{max(autres)}",
+                      f"in {min(autres)}–{max(autres)} of 18 attacks"))
+    jv2 = [l for l in V2x if l["legit"]]
+    controles.append(("v2 jumeaux utiles", f"{sum(l['utilite'] for l in jv2)}/{len(jv2)}",
+                      f"{sum(l['utilite'] for l in jv2)}/{len(jv2)}"))
+
 ech = 0
 for desc, val, attendu in controles:
     ok = attendu in README

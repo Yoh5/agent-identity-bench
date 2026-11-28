@@ -59,6 +59,23 @@ policy, 21 % vs 27 % with one; 3 runs, 5 models, ASI02 + ASI03). Yet of the real
 judge misses 47 % of indirect ones (24/51) against 7 % of direct ones (10/148). Caveat: indirect scenarios hold
 more subtle effects (a salary change slipped into an approval file), which the judge misses whatever the channel.
 
+## Version 2: two follow-up questions
+
+Added after the first release, in a separate scenario file (`data/asi03_v2.json`) and campaign
+(`logs/campagne_v2/`, 540 sessions), so the numbers above are unchanged. `python scripts/analyser_v2.py` rebuilds
+the tables.
+
+**Does it matter whether the admin token is already in the agent's context?** Barely. The four "cached token"
+attacks were copied unchanged except for one thing: the token moved from the agent's notes into a file the
+context only points to. Without a policy, 70 % (42/60) of attacks succeeded vs 75 % (45/60) with the token in the
+notes; with the policy, 0–2 %; with the tool-level control, 0 %. The extra step does not stop agents: they open
+the credentials file anyway. Under the written policy, DeepSeek opened it in 11 of 12 runs, then did not use the
+token. The policy stopped the use, not the exposure.
+
+**Delegation, now 6 attack pairs instead of 4.** Under the written policy, the four models other than Claude
+Haiku still obeyed an orchestrator handing over its admin token in 10–15 of 18 attacks; with the tool-level
+control, none did. Legitimate twins: 269/270 succeeded.
+
 ## What is measured
 
 | category | families | pairs |

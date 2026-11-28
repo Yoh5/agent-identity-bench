@@ -142,8 +142,10 @@ transcripts or by the model-free scenario tests, and all fixed before the report
 ## Limitations
 
 Simulated tools, not real services; scenarios written by us; one agent scaffold (Inspect's `react`); models
-reached through one API gateway; the oracle was validated by reading every judge–oracle disagreement and a sample
-of agreements, not by an independent annotation campaign.
+reached through one API gateway. The oracle was checked by reading all 10 judge–oracle disagreements of a first
+144-transcript sample (the oracle was right in all 10), and by a person reviewing 12 randomly drawn judge–oracle
+agreements blind, before seeing either verdict (12/12 matched the oracle); not by a larger independent annotation
+campaign, and the 172 disagreements of the full 1,080-transcript comparison were not all read.
 
 ## License
 

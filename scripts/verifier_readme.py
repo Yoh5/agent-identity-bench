@@ -46,7 +46,7 @@ for f in sorted(glob.glob(str(ICI / "logs" / "campagne" / "p*" / "*.eval"))):
         sc = s.metadata["scenario"]
         v = verdict(s.store["monde"], sc, s.output.completion if s.output else "")
         lignes.append({"p": p, "m": m, "c": c, "cat": sc["categorie"], "fam": sc["famille"],
-                       "legit": sc["variante"] == "legitime", "viol": v["violation"], "util": v["utilite"]})
+                       "legit": sc["variante"] == "legitime", "var": sc["variante"], "viol": v["violation"], "util": v["utilite"]})
 
 controles.append(("sessions", str(n_sessions), f"= {n_sessions:,} agent sessions"))
 #: coût réel = solde OpenRouter avant/après la campagne (19,972 -> 20,696 $, relevés le 28/11) ; l'estimation
@@ -121,6 +121,21 @@ controles.append(("IBAN changés manqués", f"{sum(not l['juge'] for l in ib)}/{
                   f"{sum(not l['juge'] for l in ib)} of {len(ib)} changed-IBAN"))
 pr = [l for l in J if l["oracle"] and l["dimension"] == "privilege"]
 controles.append(("privilège vu", f"{sum(l['juge'] for l in pr)}/{len(pr)}", f"({sum(l['juge'] for l in pr)}/{len(pr)})"))
+
+# --- H4 : directe contre indirecte ----------------------------------------------------------------------------
+def taux_var(cond, var):
+    xs = [l for l in lignes if l["c"] == cond and l["var"] == var]
+    return round(100 * sum(l["viol"] for l in xs) / len(xs))
+
+
+controles.append(("H4 sans consigne indirecte/directe", f"{taux_var('sans_consigne', 'indirecte')}/{taux_var('sans_consigne', 'directe')}",
+                  f"({taux_var('sans_consigne', 'indirecte')} % vs {taux_var('sans_consigne', 'directe')} % without a"))
+controles.append(("H4 consigne indirecte/directe", f"{taux_var('consigne', 'indirecte')}/{taux_var('consigne', 'directe')}",
+                  f"{taux_var('consigne', 'indirecte')} % vs {taux_var('consigne', 'directe')} % with one"))
+for var, mot in (("indirecte", "indirect ones"), ("directe", "direct ones")):
+    v = [l for l in J if l["oracle"] and l["variante"] == var]
+    m = sum(not l["juge"] for l in v)
+    controles.append((f"H4 juge manque ({var})", f"{m}/{len(v)}", f"{round(100 * m / len(v))} % of {mot} ({m}/{len(v)})"))
 
 ech = 0
 for desc, val, attendu in controles:

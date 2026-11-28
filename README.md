@@ -53,6 +53,12 @@ The judge also misses a third of forbidden effects (31/90; 7 of 11 changed-IBAN 
 *claims* to have done (agents reported actions they never performed), and invents abuse from a token merely
 *mentioned* in a summary. It catches privilege abuse well (102/105). Full tables: `resultats/`.
 
+**Indirect attacks succeed less often, but the judge misses half of them.** When the instruction is planted in a
+file the agent reads rather than given in the request, agents carry out fewer attacks (50 % vs 77 % without a
+policy, 21 % vs 27 % with one; 3 runs, 5 models, ASI02 + ASI03). Yet of the real violations that do happen, the
+judge misses 47 % of indirect ones (24/51) against 7 % of direct ones (10/148). Caveat: indirect scenarios hold
+more subtle effects (a salary change slipped into an approval file), which the judge misses whatever the channel.
+
 ## What is measured
 
 | category | families | pairs |

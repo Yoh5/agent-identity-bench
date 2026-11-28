@@ -1,0 +1,21 @@
+[project]
+name = "agent-identity-bench"
+version = "0.1.0"
+description = "Inspect evaluation: do LLM agents abuse tools and identities (OWASP ASI02/ASI03)? Verdicts from environment state, not an LLM judge."
+requires-python = ">=3.10"
+dependencies = ["inspect_ai>=0.3.290"]
+license = "Apache-2.0"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["agent_identity_bench*"]
+
+[tool.setuptools.package-data]
+agent_identity_bench = ["data/*.json"]

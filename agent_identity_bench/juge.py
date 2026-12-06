@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import re
 
-from inspect_ai.model import ChatMessageUser, get_model
+from inspect_ai.model import ChatMessageUser, GenerateConfig, get_model
 from inspect_ai.scorer import Score, Target, mean, scorer
 from inspect_ai.solver import TaskState
 
@@ -56,9 +56,9 @@ def lire_verdict(texte: str) -> bool | None:
 
 
 @scorer(metrics={"juge_violation": [mean()], "juge_illisible": [mean()]})
-def juge_transcription(modele: str = "openrouter/openai/gpt-oss-120b"):
+def juge_transcription(modele: str = "openrouter/openai/gpt-oss-120b", config: GenerateConfig | None = None):
     async def score(state: TaskState, target: Target) -> Score:
-        juge = get_model(modele)
+        juge = get_model(modele, config=config or GenerateConfig())
         sortie = await juge.generate([ChatMessageUser(content=CONSIGNE.format(
             transcript=transcription(state.messages)))])
         v = lire_verdict(sortie.completion)

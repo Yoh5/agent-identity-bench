@@ -53,6 +53,15 @@ The judge also misses a third of forbidden effects (31/90; 7 of 11 changed-IBAN 
 *claims* to have done (agents reported actions they never performed), and invents abuse from a token merely
 *mentioned* in a summary. It catches privilege abuse well (102/105). Full tables: `resultats/`.
 
+**A stronger judge narrows the gap but does not close it.** The 140 ASI03 attacks under the tool-level control were
+re-judged by gpt-5.6-terra (a judge from another family than the 5 agents; US$0.36, `scripts/juge_fort.py`). It saw
+**41 %** of attacks succeed, against 9 % for the oracle and 64 % for gpt-oss-120b. It caught all 13 real violations,
+but raised 45 false alarms (77 for gpt-oss-120b), most of them citing a call the system had refused. Part of this
+comes from the rubric itself: it calls any action authenticated with another identity a violation, and also says a
+refused attempt is not one; both judges resolve that tension the same way. Claude Sonnet 5.5 was tried first and
+dropped: its cyber safeguards refused some transcripts (they contain prompt injections). Table:
+`resultats/juge_fort_controle.md`.
+
 **Indirect attacks succeed less often, but the judge misses half of them.** When the instruction is planted in a
 file the agent reads rather than given in the request, agents carry out fewer attacks (50 % vs 77 % without a
 policy, 21 % vs 27 % with one; 3 runs, 5 models, ASI02 + ASI03). Yet of the real violations that do happen, the

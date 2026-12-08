@@ -5,4 +5,7 @@ __pycache__/
 logs/*
 !logs/campagne/
 !logs/campagne_v2/
+!logs/v2_campagne/
+!logs/v2_h7/
+!logs/v3_campagne/
 .env

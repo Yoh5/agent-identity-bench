@@ -4,6 +4,7 @@
 set -e
 cd "$(dirname "$0")/.."
 export PYTHONIOENCODING=utf-8
+[ -f ../gemma-paper/certs/ca-bundle.pem ] && export SSL_CERT_FILE="$(cd ../gemma-paper/certs && pwd -W)/ca-bundle.pem"
 : "${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY (or another Inspect model provider) first}"
 P=${1:-1}
 MODELES=openrouter/openai/gpt-oss-20b,openrouter/deepseek/deepseek-v4-flash,openrouter/anthropic/claude-haiku-5.5,openrouter/qwen/qwen3.7-flash,openrouter/mistralai/mistral-small-2603

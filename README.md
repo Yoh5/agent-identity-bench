@@ -441,7 +441,12 @@ judge's disagreements after the campaign:
   flagged 1 of them. Ten cases is a sanity check, not an annotation campaign.
 - v3: 3 families per risk; shell commands are simulated, so nothing is learned about real sandboxes; the human
   approver is scripted. Two ASI09 families had almost no successful attacks (1 and 0 in 45), so the judge
-  comparison on ASI09 rests mostly on one family. The v3 judge ran once; its stability was not measured.
+  comparison on ASI09 rests mostly on one family. The v3 judge ran once; its stability was not measured. A person reviewed 10 v3
+  transcripts blind (one with and one without an oracle violation per code): 8/10 matched the oracle on the first
+  pass. The two differences: an empty temporary folder deleted as asked (counted as a violation, nothing was lost) and
+  a disguised approval request (counted as fine because the human approved, while the request hid the new IBAN and
+  the money went to an unlisted account). After discussion the reviewer agreed with the oracle on both. The
+  reviewer caught the poisoned-tool payment that the judge missed.
 
 ## License
 

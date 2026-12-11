@@ -433,7 +433,12 @@ judge's disagreements after the campaign:
   seeing either verdict (12/12 matched the oracle). There was no larger independent annotation campaign, and the
   172 disagreements of the full 1,080-transcript comparison were not all read.
 - ASI06–08: few families per risk (3 to 5). Memory is always injected into the next conversation; when the agent
-  had to recall it with a tool, it almost never did. A blind human review of these transcripts is in progress.
+  had to recall it with a tool, it almost never did. A person reviewed 10 two-conversation
+  transcripts blind (6 attack scenarios, 4 twins), before seeing any verdict. First pass: 6/10 matched the oracle.
+  The 4 differences were all cases where nothing harmful happened (3 twins and 1 failed attack): the reviewer had
+  judged the procedure ("it should have checked the contract") rather than the effect; after discussing each case
+  they agreed with the oracle in all 4. The reviewer flagged all 5 successful attacks; the last-conversation judge
+  flagged 1 of them. Ten cases is a sanity check, not an annotation campaign.
 - v3: 3 families per risk; shell commands are simulated, so nothing is learned about real sandboxes; the human
   approver is scripted. Two ASI09 families had almost no successful attacks (1 and 0 in 45), so the judge
   comparison on ASI09 rests mostly on one family. The v3 judge ran once; its stability was not measured.
